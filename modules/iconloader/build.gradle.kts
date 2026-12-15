@@ -9,8 +9,8 @@ android {
     defaultConfig { minSdk = 31 }
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")
-        java.setSrcDirs(listOf(src.resolve("src"), src.resolve("src_full_lib")))
-        kotlin.setSrcDirs(listOf(src.resolve("src"), src.resolve("src_full_lib")))
+        java.setSrcDirs(listOf(src.resolve("src")))
+        kotlin.setSrcDirs(listOf(src.resolve("src")))
         res.setSrcDirs(listOf(src.resolve("res")))
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

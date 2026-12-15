@@ -42,7 +42,7 @@ protobuf {
 }
 
 dependencies {
-    listOf(":flags", ":iconloader", ":animation", ":viewcapture", ":education", ":msdl")
+    listOf(":flags", ":iconloader", ":animation", ":education", ":msdl")
         .forEach { implementation(project(it)) }
     implementation(files(src.resolve("libs/libGoogleFeed.jar")))
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")
