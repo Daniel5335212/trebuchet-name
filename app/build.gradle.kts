@@ -23,8 +23,8 @@ android {
         applicationId = "io.github.daniel5335212.trebuchet"
         minSdk = 31
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
     }
     sourceSets["main"].apply {
         manifest.srcFile(rootDir.resolve("generated/manifest/launcher.xml"))

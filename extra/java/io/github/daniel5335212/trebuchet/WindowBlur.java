@@ -21,7 +21,7 @@ public final class WindowBlur {
     public static void apply(Activity activity, float progress) {
         int radius = 0;
         SharedPreferences prefs = LauncherPrefs.getPrefs(activity);
-        if (prefs.getBoolean(KEY_ENABLED, true)
+        if (Capability.supportsBlur() && prefs.getBoolean(KEY_ENABLED, true)
                 && activity.getWindowManager().isCrossWindowBlurEnabled()) {
             float density = activity.getResources().getDisplayMetrics().density;
             float strength = prefs.getInt(KEY_STRENGTH, DEFAULT_STRENGTH);

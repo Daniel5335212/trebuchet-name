@@ -73,3 +73,11 @@ block = '''    <SwitchPreferenceCompat
 if "pref_blur_enabled" not in text:
     assert marker in text
     prefs.write_text(text.replace(marker, block + marker, 1))
+
+
+# As opções de blur só aparecem onde o blur é permitido.
+sub("settings/SettingsActivity.java", "switch (preference.getKey()) {\n",
+    "switch (preference.getKey()) {\n"
+    "                case \"pref_blur_enabled\":\n"
+    "                case \"pref_blur_strength\":\n"
+    "                    return io.github.daniel5335212.trebuchet.Capability.supportsBlur();\n")

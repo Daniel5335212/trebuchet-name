@@ -32,3 +32,4 @@ for name, target in [("AndroidManifest-common.xml", "common.xml"), ("AndroidMani
 PY
 
 python3 tools/patch.py
+python3 tools/theme.py
