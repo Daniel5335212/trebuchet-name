@@ -6,6 +6,7 @@ dependencyResolutionManagement {
 }
 rootProject.name = "trebuchet-port"
 include(":app", ":flags", ":iconloader", ":animation", ":education", ":msdl", ":widgetpicker")
+project(":widgetpicker").projectDir = file("modules/widgetpicker")
 
 // As bibliotecas do SystemUI usam um script de build nosso, fora da pasta upstream.
 mapOf(
