@@ -12,6 +12,8 @@ val src = rootDir.resolve("upstream/launcher")
 val code = listOf("src", "src_no_quickstep", "src_plugins", "shared/src", "dagger/src",
     "modules/appfunctions/src", "modules/concurrent/src").map { src.resolve(it) } +
     rootDir.resolve("upstream/base/packages/SystemUI/plugin_core/src") +
+    rootDir.resolve("upstream/base/packages/SystemUI/plugin_core/annotations/src") +
+    rootDir.resolve("upstream/base/packages/SystemUI/log/core/src") +
     rootDir.resolve("generated/stubs")
 
 android {
@@ -47,7 +49,7 @@ protobuf {
 }
 
 dependencies {
-    listOf(":flags", ":iconloader", ":animation", ":education", ":msdl", ":widgetpicker", ":colors")
+    listOf(":flags", ":iconloader", ":animation", ":education", ":msdl", ":widgetpicker", ":colors", ":settingstheme")
         .forEach { implementation(project(it)) }
     implementation(files(src.resolve("libs/libGoogleFeed.jar")))
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")
@@ -70,6 +72,11 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.9.6")
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.compose.material:material-icons-extended")
+    implementation("com.google.guava:guava:33.3.1-android")
+    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.appfunctions:appfunctions:1.0.0-alpha08")
+    implementation("androidx.appfunctions:appfunctions-service:1.0.0-alpha08")
+    ksp("androidx.appfunctions:appfunctions-compiler:1.0.0-alpha08")
     implementation("com.google.dagger:dagger:2.55")
     ksp("com.google.dagger:dagger-compiler:2.55")
 }
