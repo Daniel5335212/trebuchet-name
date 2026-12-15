@@ -16,9 +16,9 @@ android {
         res.setSrcDirs(listOf(src.resolve("res")))
     }
     buildFeatures { compose = true }
-    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
 }
-kotlin { jvmToolchain(17) }
+kotlin { jvmToolchain(21) }
 dependencies {
     implementation(project(":flags"))
     val composeBom = platform("androidx.compose:compose-bom:2026.04.01")

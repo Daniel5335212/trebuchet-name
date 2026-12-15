@@ -39,10 +39,10 @@ android {
     // O segundo manifest entra na mesclagem como se fosse do build debug.
     sourceSets["debug"].manifest.srcFile(rootDir.resolve("generated/manifest/common.xml"))
     buildFeatures { compose = true }
-    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
 }
 
-kotlin { jvmToolchain(17) }
+kotlin { jvmToolchain(21) }
 
 protobuf {
     protoc { artifact = "com.google.protobuf:protoc:3.25.5" }
