@@ -74,4 +74,4 @@ sub("popup/AppLockShortcut.kt", """mTarget
                             .asContext()
                             .packageManager
                             .getEnableAppLockIntentForPackage(packageName, newAppLockEnabled)""",
-    "null as android.content.Intent?")
+    "null as android.app.PendingIntent?")
