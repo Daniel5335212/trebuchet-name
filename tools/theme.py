@@ -39,6 +39,8 @@ def to_static(text):
     return re.sub(r"@android:color/(\w+)", lambda m: static_hex(m.group(1)), text)
 
 
+known_by, merged_by = {}, {}
+
 # 1) values: cores que só existiam nos qualificadores v31/v34.
 for base in ("values", "values-night"):
     known = set()
@@ -58,6 +60,7 @@ for base in ("values", "values-night"):
     if added:
         body = "".join(f'    <color name="{n}">{v}</color>\n' for n, v in added)
         (res / base / "colors_static.xml").write_text(f"<resources>\n{body}</resources>\n")
+    known_by[base], merged_by[base] = known, set(merged)
     body = "".join(f'    <color name="{n}">{v}</color>\n' for n, v in merged.items())
     out = res / f"{base}-{V}"
     out.mkdir(exist_ok=True)
@@ -72,7 +75,11 @@ for ver, src_dir, night in (("31", "color-v31", False), ("31", "color-night-v31"
     dest.mkdir(exist_ok=True)
     for f in sorted((res / src_dir).glob("*.xml")):
         text = f.read_text()
-        if not (base / f.name).exists():
+        vbase = "values-night" if night else "values"
+        if f.stem in merged_by[vbase]:  # a versão em colors.xml (v34) tem precedência
+            f.unlink()
+            continue
+        if not (base / f.name).exists() and f.stem not in known_by[vbase]:
             base.mkdir(exist_ok=True)
             (base / f.name).write_text(to_static(text))
         (dest / f.name).write_text(text)
