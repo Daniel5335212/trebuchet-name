@@ -5,6 +5,6 @@ android {
     defaultConfig { minSdk = 36 }
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")
-        res.setSrcDirs(listOf(rootDir.resolve("upstream/libs/dynamiccolors/res")))
+        res.setSrcDirs(listOf(rootDir.resolve("generated/colors")))
     }
 }

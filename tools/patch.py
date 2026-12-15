@@ -21,3 +21,21 @@ text = text.replace("LineageSettings.System.CONTENT_URI.toString()", '"content:/
 text = text.replace("LineageSettings.System.getInt(mResolver, key, defaultValue)", "defaultValue")
 cache.write_text(text)
 
+
+
+# Cores privadas do sistema (androidprv) viram cores dinâmicas públicas parecidas.
+def public_color(match):
+    name, mode = match.group(1), match.group(2)
+    light = mode == "light"
+    if name.startswith("on_"):
+        return "@android:color/system_neutral1_" + ("900" if light else "100")
+    if re.match(r"(surface|shade|overview|under)", name):
+        return "@android:color/system_neutral1_" + ("50" if light else "900")
+    return "@android:color/system_accent1_" + ("600" if light else "200")
+
+
+colors = pathlib.Path("upstream/libs/dynamiccolors/res")
+for path in colors.rglob("*.xml"):
+    out = pathlib.Path("generated/colors") / path.relative_to(colors)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(re.sub(r"@androidprv:color/system_(\w+?)_(light|dark)\b", public_color, path.read_text()))
