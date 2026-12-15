@@ -41,6 +41,16 @@ for path in colors.rglob("*.xml"):
     out.write_text(re.sub(r"@androidprv:color/system_(\w+?)_(light|dark)\b", public_color, path.read_text()))
 
 
+def sub(file, old, new):
+    """Troca um trecho e falha se o código do LineageOS tiver mudado."""
+    path = src / "com/android/launcher3" / file
+    content = path.read_text()
+    if old in content:
+        path.write_text(content.replace(old, new))
+    elif new not in content:
+        raise SystemExit(f"patch não aplicou em {file}: {old!r}")
+
+
 # Barra de tarefas (Quickstep), App Lock e lixeira de arquivos são internos do sistema.
 sm = "dagger/SettingsModule.kt"
 for const, func in [("ENABLE_TASKBAR_URI", "provideEnableTaskbarDefaults"),
