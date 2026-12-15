@@ -75,3 +75,9 @@ sub("popup/AppLockShortcut.kt", """mTarget
                             .packageManager
                             .getEnableAppLockIntentForPackage(packageName, newAppLockEnabled)""",
     "null as android.app.PendingIntent?")
+
+
+# O compilador do Kotlin falha com uma constante Kotlin dentro de anotação Java.
+comp = "dagger/LauncherBaseAppComponent.java"
+sub(comp, "import static com.android.launcher3.util.WindowBlurState.WINDOW_BLUR_STATE;\n", "")
+sub(comp, "@Named(WINDOW_BLUR_STATE)", '@Named("window_blur_state")')
