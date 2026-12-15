@@ -22,7 +22,7 @@ android {
     compileSdkVersion("android-37.0")
     defaultConfig {
         // Id próprio, para não colidir com um launcher que já venha no sistema.
-        applicationId = "io.github.daniel5335212.trebuchet"
+        applicationId = "io.github.daniel5335212.trebuchet.l24"
         // Android 16 ou mais novo; a versão para Android 12+ está na branch main.
         minSdk = 36
         targetSdk = 36
