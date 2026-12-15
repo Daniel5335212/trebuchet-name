@@ -1,0 +1,5 @@
+upstream/
+build/
+.gradle/
+generated/
+__pycache__/
