@@ -8,8 +8,16 @@ fetch() { [ -d "upstream/$2" ] || git clone --depth 1 -b "$BRANCH" "https://gith
 fetch android_packages_apps_Trebuchet launcher
 fetch android_frameworks_libs_systemui libs
 
+if [ ! -d upstream/base ]; then
+  git clone --depth 1 -b "$BRANCH" --filter=blob:none --sparse https://github.com/LineageOS/android_frameworks_base upstream/base
+  git -C upstream/base sparse-checkout set packages/SystemUI/plugin_core libs/WindowManager/Shell/aconfig core/java/android/window/flags
+fi
+
 rm -rf generated
-python3 tools/gen_flags.py generated/flags upstream/launcher/aconfig/*.aconfig
+python3 tools/gen_flags.py generated/flags upstream/launcher/aconfig/*.aconfig \
+  upstream/libs/aconfig/*.aconfig \
+  upstream/base/libs/WindowManager/Shell/aconfig/*.aconfig \
+  upstream/base/core/java/android/window/flags/*.aconfig
 
 # Junta os dois manifests e tira o que o Android Gradle Plugin não aceita.
 python3 - <<'PY'
@@ -22,3 +30,5 @@ for name, target in [("AndroidManifest-common.xml", "common.xml"), ("AndroidMani
     text = re.sub(r"<uses-sdk[^>]*/>", "", text)
     (out / target).write_text(text)
 PY
+
+python3 tools/patch.py

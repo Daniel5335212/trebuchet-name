@@ -9,7 +9,10 @@ plugins {
 
 val src = rootDir.resolve("upstream/launcher")
 val code = listOf("src", "src_no_quickstep", "src_plugins", "src_build_config",
-    "compose/facade/core", "compose/facade/disabled").map { src.resolve(it) }
+    "compose/facade/core", "compose/facade/disabled",
+    "tests/multivalentTests/shared").map { src.resolve(it) } +
+    rootDir.resolve("upstream/base/packages/SystemUI/plugin_core/src") +
+    rootDir.resolve("generated/stubs")
 
 android {
     namespace = "com.android.launcher3"
