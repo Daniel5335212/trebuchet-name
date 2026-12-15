@@ -5,7 +5,7 @@ plugins {
 val src = gradle.extra["src_msdl"] as File
 android {
     namespace = "com.google.android.msdl"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig { minSdk = 31 }
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")

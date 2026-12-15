@@ -5,7 +5,7 @@ plugins {
 val src = gradle.extra["src_education"] as File
 android {
     namespace = "com.android.systemui.contextualeducation"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig { minSdk = 31 }
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")

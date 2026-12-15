@@ -4,26 +4,27 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("com.google.devtools.ksp")
+    id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.protobuf")
 }
 
 val src = rootDir.resolve("upstream/launcher")
-val code = listOf("src", "src_no_quickstep", "src_plugins", "src_build_config",
-    "compose/facade/core", "compose/facade/disabled",
-    "tests/multivalentTests/shared").map { src.resolve(it) } +
+val code = listOf("src", "src_no_quickstep", "src_plugins", "shared/src", "dagger/src",
+    "modules/appfunctions/src", "modules/concurrent/src").map { src.resolve(it) } +
     rootDir.resolve("upstream/base/packages/SystemUI/plugin_core/src") +
     rootDir.resolve("generated/stubs")
 
 android {
     namespace = "com.android.launcher3"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         // Id próprio, para não colidir com um launcher que já venha no sistema.
         applicationId = "io.github.daniel5335212.trebuchet"
-        minSdk = 31
-        targetSdk = 35
+        // Android 16 ou mais novo; a versão para Android 12+ está na branch main.
+        minSdk = 36
+        targetSdk = 36
         versionCode = 1
-        versionName = "0.1"
+        versionName = "0.1-24.0"
     }
     sourceSets["main"].apply {
         manifest.srcFile(rootDir.resolve("generated/manifest/launcher.xml"))
@@ -34,6 +35,7 @@ android {
     }
     // O segundo manifest entra na mesclagem como se fosse do build debug.
     sourceSets["debug"].manifest.srcFile(rootDir.resolve("generated/manifest/common.xml"))
+    buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
 
@@ -45,7 +47,7 @@ protobuf {
 }
 
 dependencies {
-    listOf(":flags", ":iconloader", ":animation", ":education", ":msdl")
+    listOf(":flags", ":iconloader", ":animation", ":education", ":msdl", ":widgetpicker")
         .forEach { implementation(project(it)) }
     implementation(files(src.resolve("libs/libGoogleFeed.jar")))
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")
@@ -60,6 +62,12 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("com.google.protobuf:protobuf-javalite:3.25.5")
+    val composeBom = platform("androidx.compose:compose-bom:2025.12.00")
+    implementation(composeBom)
+    implementation("androidx.compose.runtime:runtime")
+    implementation("androidx.compose.material3:material3:1.5.0-alpha10")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.navigation:navigation-compose:2.9.6")
     implementation("com.google.dagger:dagger:2.55")
     ksp("com.google.dagger:dagger-compiler:2.55")
 }

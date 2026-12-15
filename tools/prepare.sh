@@ -2,18 +2,21 @@
 # Baixa o código do LineageOS e gera o que o build do AOSP geraria sozinho.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-BRANCH=lineage-22.2
+BRANCH=lineage-24.0
 
 fetch() { [ -d "upstream/$2" ] || git clone --depth 1 -b "$BRANCH" "https://github.com/LineageOS/$1" "upstream/$2"; }
-fetch android_packages_apps_Trebuchet launcher
+# A partir da LineageOS 23 o Trebuchet vive no repositório Launcher3.
+fetch android_packages_apps_Launcher3 launcher
 fetch android_frameworks_libs_systemui libs
 
 if [ ! -d upstream/base ]; then
   git clone --depth 1 -b "$BRANCH" --filter=blob:none --sparse https://github.com/LineageOS/android_frameworks_base upstream/base
-  git -C upstream/base sparse-checkout set packages/SystemUI/plugin_core libs/WindowManager/Shell/aconfig core/java/android/window/flags
+  git -C upstream/base sparse-checkout set packages/SystemUI/plugin_core libs/WindowManager/Shell/shared libs/WindowManager/Shell/aconfig core/java/android/window/flags
 fi
 
 rm -rf generated
+mkdir -p generated/stubs/com/android/launcher3
+bash upstream/launcher/tools/buildconfig.sh --pkg com.android.launcher3 > generated/stubs/com/android/launcher3/BuildConfig.java
 python3 tools/gen_flags.py generated/flags upstream/launcher/aconfig/*.aconfig \
   upstream/libs/aconfig/*.aconfig \
   upstream/base/libs/WindowManager/Shell/aconfig/*.aconfig \

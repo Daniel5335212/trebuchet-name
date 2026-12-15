@@ -5,7 +5,7 @@ plugins {
 val src = gradle.extra["src_iconloader"] as File
 android {
     namespace = "com.android.launcher3.icons"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig { minSdk = 31 }
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")
