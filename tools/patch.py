@@ -81,3 +81,28 @@ sub("popup/AppLockShortcut.kt", """mTarget
 comp = "dagger/LauncherBaseAppComponent.java"
 sub(comp, "import static com.android.launcher3.util.WindowBlurState.WINDOW_BLUR_STATE;\n", "")
 sub(comp, "@Named(WINDOW_BLUR_STATE)", '@Named("window_blur_state")')
+
+
+# APIs internas usadas pelo Java (mesma ideia dos itens acima).
+for f in ("DeviceProfile.java", "util/window/WindowManagerProxy.java"):
+    sub(f, "import static com.android.launcher3.taskbar.TaskbarManagerImpl.ENABLE_TASKBAR_URI;\n", "")
+sub("DeviceProfile.java", """isTaskbarPresent() &&
+                SettingsCache.INSTANCE.get(context).getValue(ENABLE_TASKBAR_URI);""", "isTaskbarPresent();")
+sub("util/window/WindowManagerProxy.java",
+    "return SettingsCache.INSTANCE.get(context).getValue(ENABLE_TASKBAR_URI);", "return false;")
+apps = "allapps/AlphabeticalAppsList.java"
+sub(apps, "import static android.multiuser.Flags.enableMovingContentIntoPrivateSpace;\n", "")
+sub(apps, "enableMovingContentIntoPrivateSpace()", "false")
+sub("popup/SystemShortcut.java", "!android.security.Flags.appLockApis()", "true")
+info = "model/data/AppInfo.java"
+sub(info, "android.security.Flags.appLockApis()", "false")
+sub(info, "appInfo.isAppLockSupported()", "false")
+sub(info, "appInfo.isAppLockEnabled()", "false")
+sub("widget/WidgetManagerHelper.java", "android.appwidget.flags.Flags.generatedPreviews()", "false")
+sub("lineage/trust/LoadTrustComponentsTask.java", "app.activityInfo.getComponentName()",
+    "new android.content.ComponentName(app.activityInfo.packageName, app.activityInfo.name)")
+sub("allapps/search/DefaultAppSearchAlgorithm.java", "UserManager.get(context)",
+    "context.getSystemService(UserManager.class)")
+
+bubble = pathlib.Path("generated/stubs/com/android/wm/shell/shared/bubbles/BubbleFlagHelper.java")
+bubble.write_text(bubble.read_text().replace("com.android.window.flags.Flags.enableBubbleRootTask()", "false"))
