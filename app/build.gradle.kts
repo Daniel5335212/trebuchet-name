@@ -12,7 +12,8 @@ val code = listOf("src", "src_no_quickstep", "src_plugins", "src_build_config",
     "compose/facade/core", "compose/facade/disabled",
     "tests/multivalentTests/shared").map { src.resolve(it) } +
     rootDir.resolve("upstream/base/packages/SystemUI/plugin_core/src") +
-    rootDir.resolve("generated/stubs")
+    rootDir.resolve("generated/stubs") +
+    rootDir.resolve("extra/java")
 
 android {
     namespace = "com.android.launcher3"
@@ -22,14 +23,14 @@ android {
         applicationId = "io.github.daniel5335212.trebuchet"
         minSdk = 31
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
     }
     sourceSets["main"].apply {
         manifest.srcFile(rootDir.resolve("generated/manifest/launcher.xml"))
         java.setSrcDirs(code)
         kotlin.setSrcDirs(code)
-        res.setSrcDirs(listOf(src.resolve("res")))
+        res.setSrcDirs(listOf(src.resolve("res"), rootDir.resolve("extra/res")))
         proto { srcDir(src.resolve("protos")); srcDir(src.resolve("protos_overrides")) }
     }
     // O segundo manifest entra na mesclagem como se fosse do build debug.
