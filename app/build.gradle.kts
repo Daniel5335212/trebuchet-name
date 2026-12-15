@@ -68,6 +68,8 @@ dependencies {
     implementation("androidx.compose.material3:material3:1.5.0-alpha10")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.navigation:navigation-compose:2.9.6")
+    implementation("androidx.activity:activity-compose:1.11.0")
+    implementation("androidx.compose.material:material-icons-extended")
     implementation("com.google.dagger:dagger:2.55")
     ksp("com.google.dagger:dagger-compiler:2.55")
 }

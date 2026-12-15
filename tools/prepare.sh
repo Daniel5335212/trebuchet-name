@@ -31,6 +31,7 @@ for name, target in [("AndroidManifest-common.xml", "common.xml"), ("AndroidMani
     text = (src / name).read_text()
     text = re.sub(r'\s+package="[^"]*"', "", text, count=1)
     text = re.sub(r"<uses-sdk[^>]*/>", "", text)
+    text = re.sub(r'\s+android:featureFlag="[^"]*"', "", text)
     (out / target).write_text(text)
 PY
 
