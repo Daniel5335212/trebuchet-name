@@ -5,8 +5,9 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "trebuchet-port"
-include(":app", ":flags", ":iconloader", ":animation", ":education", ":msdl", ":widgetpicker")
+include(":app", ":flags", ":iconloader", ":animation", ":education", ":msdl", ":widgetpicker", ":colors")
 project(":widgetpicker").projectDir = file("modules/widgetpicker")
+project(":colors").projectDir = file("modules/colors")
 
 // As bibliotecas do SystemUI usam um script de build nosso, fora da pasta upstream.
 mapOf(

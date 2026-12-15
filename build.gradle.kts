@@ -3,6 +3,7 @@ plugins {
     id("com.android.library") version "8.13.0" apply false
     id("org.jetbrains.kotlin.android") version "2.2.21" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.2.21" apply false
+    id("org.jetbrains.kotlin.plugin.parcelize") version "2.2.21" apply false
     id("com.google.devtools.ksp") version "2.2.21-2.0.4" apply false
     id("com.google.protobuf") version "0.9.5" apply false
 }

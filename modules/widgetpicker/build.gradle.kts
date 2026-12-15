@@ -7,7 +7,7 @@ plugins {
 val src = rootDir.resolve("upstream/launcher/modules/widgetpicker")
 android {
     namespace = "com.android.launcher3.widgetpicker"
-    compileSdk = 36
+    compileSdkVersion("android-37.0")
     defaultConfig { minSdk = 36 }
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")

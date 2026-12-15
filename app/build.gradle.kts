@@ -16,7 +16,7 @@ val code = listOf("src", "src_no_quickstep", "src_plugins", "shared/src", "dagge
 
 android {
     namespace = "com.android.launcher3"
-    compileSdk = 36
+    compileSdkVersion("android-37.0")
     defaultConfig {
         // Id próprio, para não colidir com um launcher que já venha no sistema.
         applicationId = "io.github.daniel5335212.trebuchet"
@@ -47,7 +47,7 @@ protobuf {
 }
 
 dependencies {
-    listOf(":flags", ":iconloader", ":animation", ":education", ":msdl", ":widgetpicker")
+    listOf(":flags", ":iconloader", ":animation", ":education", ":msdl", ":widgetpicker", ":colors")
         .forEach { implementation(project(it)) }
     implementation(files(src.resolve("libs/libGoogleFeed.jar")))
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")

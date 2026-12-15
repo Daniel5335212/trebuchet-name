@@ -5,7 +5,7 @@ plugins {
 val src = gradle.extra["src_animation"] as File
 android {
     namespace = "com.android.app.animation"
-    compileSdk = 36
+    compileSdkVersion("android-37.0")
     defaultConfig { minSdk = 31 }
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")

@@ -1,11 +1,12 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.parcelize")
 }
 val src = gradle.extra["src_iconloader"] as File
 android {
     namespace = "com.android.launcher3.icons"
-    compileSdk = 36
+    compileSdkVersion("android-37.0")
     defaultConfig { minSdk = 31 }
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")
