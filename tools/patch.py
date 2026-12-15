@@ -39,3 +39,29 @@ for path in colors.rglob("*.xml"):
     out = pathlib.Path("generated/colors") / path.relative_to(colors)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(re.sub(r"@androidprv:color/system_(\w+?)_(light|dark)\b", public_color, path.read_text()))
+
+
+# Barra de tarefas (Quickstep), App Lock e lixeira de arquivos são internos do sistema.
+sm = "dagger/SettingsModule.kt"
+for const, func in [("ENABLE_TASKBAR_URI", "provideEnableTaskbarDefaults"),
+                    ("NAVIGATION_BAR_HINT_URI", "provideNavigationBarHintDefaults")]:
+    sub(sm, f"import com.android.launcher3.taskbar.TaskbarManagerImpl.{const}\n", "")
+    sub(sm, f'''    @Provides
+    @IntoSet
+    @Named("SETTINGS_ENABLED_BY_DEFAULT")
+    fun {func}(): Uri = {const}
+
+''', "")
+
+files = "homescreenfiles/HomeScreenFilesUtils.kt"
+sub(files, "import com.android.providers.media.flags.Flags.enableTrashAndRestoreByFilePathApi\n", "")
+sub(files, "enableHomeScreenFilesTrashing() && enableTrashAndRestoreByFilePathApi()", "false")
+
+info = "util/ApplicationInfoWrapper.kt"
+for prop in ("isAppLockSupported", "isAppLockEnabled"):
+    sub(info, f"android.security.Flags.appLockApis() && appInfo?.{prop} ?: false", "false")
+sub("popup/AppLockShortcut.kt", """mTarget
+                            .asContext()
+                            .packageManager
+                            .getEnableAppLockIntentForPackage(packageName, newAppLockEnabled)""",
+    "null as android.content.Intent?")

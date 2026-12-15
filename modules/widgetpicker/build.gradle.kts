@@ -21,7 +21,7 @@ android {
 kotlin { jvmToolchain(17) }
 dependencies {
     implementation(project(":flags"))
-    val composeBom = platform("androidx.compose:compose-bom:2025.12.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.04.01")
     implementation(composeBom)
     implementation("androidx.compose.runtime:runtime")
     implementation("androidx.compose.material3:material3:1.5.0-alpha10")
