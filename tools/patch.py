@@ -45,31 +45,3 @@ sub("allapps/search/DefaultAppSearchAlgorithm.java", "UserManager.get(context)",
     "context.getSystemService(UserManager.class)")
 sub("settings/SettingsActivity.java", "com.android.internal.R.bool.config_supportAutoRotation",
     'android.content.res.Resources.getSystem().getIdentifier("config_supportAutoRotation", "bool", "android")')
-
-
-# Blur do papel de parede ao abrir a gaveta (opção nas configurações, pode ser desligada).
-sub("allapps/AllAppsTransitionController.java", "mLauncher.onAllAppsTransition(1 - progress);",
-    "mLauncher.onAllAppsTransition(1 - progress);\n"
-    "        io.github.daniel5335212.trebuchet.WindowBlur.apply(mLauncher, 1 - progress);")
-prefs = pathlib.Path("upstream/launcher/res/xml/launcher_preferences.xml")
-text = prefs.read_text()
-marker = "    <com.android.launcher3.settings.NotificationDotsPreference"
-block = '''    <SwitchPreferenceCompat
-        android:key="pref_blur_enabled"
-        android:title="@string/pref_blur_title"
-        android:summary="@string/pref_blur_summary"
-        android:defaultValue="true"
-        android:persistent="true" />
-
-    <SeekBarPreference
-        android:key="pref_blur_strength"
-        android:title="@string/pref_blur_strength_title"
-        android:defaultValue="50"
-        android:max="100"
-        android:dependency="pref_blur_enabled"
-        android:persistent="true" />
-
-'''
-if "pref_blur_enabled" not in text:
-    assert marker in text
-    prefs.write_text(text.replace(marker, block + marker, 1))
