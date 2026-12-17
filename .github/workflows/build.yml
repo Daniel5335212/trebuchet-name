@@ -32,7 +32,7 @@ jobs:
             build.log
             app/build/outputs/apk/debug/*.apk
       - name: Publicar release
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/launcher-lineageos-custom-rom'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

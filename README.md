@@ -9,11 +9,11 @@
 Port do **Trebuchet** (launcher do LineageOS 22.2) como app comum, para **Android 12 ou mais novo**. Não precisa de root nem de ROM customizada.
 
 ### Baixar
-O APK está em [Releases](https://github.com/Daniel5335212/trebuchet-name/releases/latest).
+O APK está em [Releases](https://github.com/Daniel5335212/trebuchet-port/releases/latest).
 Depois de instalar, escolha o Trebuchet em **Configurações → Apps → Apps padrão → App de início**. Não remova o launcher atual, para ter como voltar.
 
 ### Estado
-- **22.2 (branch `main`)**: testada em um Android 17 e funcionando de forma estável. Sem blur.
+- **22.2 (branch `launcher-lineageos-custom-rom`)**: testada em um Android 17 e funcionando de forma estável. Sem blur.
 - **24.0 (branch `lineage-24.0`)**: compila, mas **não funcionou** no Android 17 em que foi testada. Não use.
 - **`tema-por-versao`**: experimental e não testada. Blur e cores dinâmicas só no Android 16 QPR1+, tema preto/branco nos demais.
 
@@ -28,7 +28,7 @@ Depois de instalar, escolha o Trebuchet em **Configurações → Apps → Apps p
 
 ### Como é compilado
 O repositório guarda só os arquivos do port. O GitHub Actions executa `tools/prepare.sh`, que baixa o código do LineageOS, gera as flags e aplica os ajustes de `tools/patch.py`, e depois compila com Gradle.
-Para publicar uma release, dispare o workflow manualmente na `main`.
+Para publicar uma release, dispare o workflow manualmente na `launcher-lineageos-custom-rom`.
 
 ### Licença
 O código do launcher vem do LineageOS/AOSP, sob **Apache License 2.0**. Este repositório não é afiliado ao LineageOS.
@@ -40,11 +40,11 @@ O código do launcher vem do LineageOS/AOSP, sob **Apache License 2.0**. Este re
 A port of **Trebuchet** (the LineageOS 22.2 launcher) as a regular app for **Android 12 or newer**. No root or custom ROM required.
 
 ### Download
-The APK is on [Releases](https://github.com/Daniel5335212/trebuchet-name/releases/latest).
+The APK is on [Releases](https://github.com/Daniel5335212/trebuchet-port/releases/latest).
 After installing, pick Trebuchet under **Settings → Apps → Default apps → Home app**. Don't uninstall your current launcher, so you can switch back.
 
 ### Status
-- **22.2 (`main` branch)**: tested on one Android 17 device and stable. No blur.
+- **22.2 (`launcher-lineageos-custom-rom` branch)**: tested on one Android 17 device and stable. No blur.
 - **24.0 (`lineage-24.0` branch)**: builds, but **did not work** on the Android 17 device it was tested on. Don't use it.
 - **`tema-por-versao`**: experimental and untested. Blur and dynamic colors only on Android 16 QPR1+, static black/white theme elsewhere.
 
@@ -59,7 +59,7 @@ After installing, pick Trebuchet under **Settings → Apps → Default apps → 
 
 ### How it's built
 This repository only holds the port's files. GitHub Actions runs `tools/prepare.sh`, which downloads the LineageOS source, generates the flags and applies the fixes in `tools/patch.py`, then builds with Gradle.
-To publish a release, trigger the workflow manually on `main`.
+To publish a release, trigger the workflow manually on `launcher-lineageos-custom-rom`.
 
 ### License
 The launcher code comes from LineageOS/AOSP under the **Apache License 2.0**. This repository is not affiliated with LineageOS.
